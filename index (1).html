@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Martinez Leão Odontologia Integrada</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ivory:#F6F3EC;
+    --vein:#CBC2B2;
+    --charcoal:#18160F;
+    --charcoal-soft:#221F17;
+    --ink:#2B2620;
+    --gold:#B8912F;
+    --gold-light:#E4C879;
+    --gold-deep:#7C5E1E;
+    --line: rgba(184,145,47,.25);
+    --radius: 2px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Jost',sans-serif;
+    background:var(--ivory);
+    color:var(--ink);
+    font-weight:300;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.serif{font-family:'Cormorant Garamond',serif;}
+  a{text-decoration:none;color:inherit;}
+  img{max-width:100%;display:block;}
+  .container{max-width:1180px;margin:0 auto;padding:0 28px;}
+  .eyebrow{
+    font-size:12px;letter-spacing:.28em;text-transform:uppercase;
+    color:var(--gold-deep);font-weight:500;display:flex;align-items:center;gap:12px;
+  }
+  .eyebrow::before{content:"";width:26px;height:1px;background:var(--gold);display:inline-block;}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    padding:15px 30px;font-family:'Jost',sans-serif;font-size:13px;letter-spacing:.12em;
+    text-transform:uppercase;font-weight:500;border-radius:var(--radius);
+    border:1px solid transparent;cursor:pointer;transition:all .35s ease;white-space:nowrap;
+  }
+  .btn-gold{background:linear-gradient(135deg,var(--gold-light),var(--gold) 60%,var(--gold-deep));color:#1a1610;}
+  .btn-gold:hover{filter:brightness(1.08);transform:translateY(-1px);}
+  .btn-line{border-color:rgba(255,255,255,.35);color:var(--ivory);}
+  .btn-line:hover{border-color:var(--gold-light);color:var(--gold-light);}
+  .btn-line-dark{border-color:var(--gold-deep);color:var(--ink);}
+  .btn-line-dark:hover{background:var(--gold);color:#1a1610;border-color:var(--gold);}
+
+  /* MONOGRAM */
+  .mono{display:inline-flex;align-items:center;justify-content:center;}
+  .mono svg{display:block;}
+
+  /* HEADER */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    padding:22px 0;transition:background .4s ease, padding .4s ease, box-shadow .4s ease;
+  }
+  header.scrolled{background:rgba(24,22,15,.92);backdrop-filter:blur(10px);padding:14px 0;box-shadow:0 8px 30px rgba(0,0,0,.25);}
+  .nav-wrap{display:flex;align-items:center;justify-content:space-between;}
+  .brand{display:flex;align-items:center;gap:12px;color:var(--ivory);}
+  .brand-name{font-family:'Cormorant Garamond',serif;font-size:20px;letter-spacing:.04em;line-height:1.1;}
+  .brand-name b{display:block;font-weight:600;font-size:21px;}
+  .brand-name span{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-light);}
+  nav.links{display:flex;gap:34px;}
+  nav.links a{color:var(--ivory);font-size:13px;letter-spacing:.06em;text-transform:uppercase;position:relative;padding-bottom:4px;}
+  nav.links a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--gold-light);transition:width .3s ease;}
+  nav.links a:hover::after{width:100%;}
+  .nav-cta{display:flex;align-items:center;gap:18px;}
+  .burger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:6px;}
+  .burger span{width:24px;height:1.5px;background:var(--ivory);display:block;}
+  .mobile-menu{
+    position:fixed;inset:0;background:var(--charcoal);z-index:99;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:28px;transform:translateY(-100%);transition:transform .45s ease;
+  }
+  .mobile-menu.open{transform:translateY(0);}
+  .mobile-menu a{color:var(--ivory);font-family:'Cormorant Garamond',serif;font-size:26px;}
+  .mobile-menu .btn{margin-top:10px;}
+
+  /* HERO */
+  .hero{
+    position:relative;background:var(--charcoal);color:var(--ivory);
+    padding:170px 0 110px;overflow:hidden;
+  }
+  .hero-veins{position:absolute;inset:0;opacity:.5;pointer-events:none;}
+  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center;position:relative;z-index:2;}
+  .hero h1{font-size:clamp(38px,5vw,62px);font-weight:500;line-height:1.08;margin:20px 0 22px;letter-spacing:.01em;}
+  .hero h1 em{font-style:italic;color:var(--gold-light);font-weight:500;}
+  .hero p.lead{max-width:460px;color:rgba(246,243,236,.75);font-size:16px;margin-bottom:36px;}
+  .hero-cta{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:46px;}
+  .rating-row{display:flex;align-items:center;gap:14px;}
+  .stars{color:var(--gold-light);letter-spacing:2px;font-size:16px;}
+  .rating-row .num{font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--ivory);}
+  .rating-row .sub{font-size:12px;color:rgba(246,243,236,.55);letter-spacing:.05em;}
+
+  .hero-mark{
+    position:relative;display:flex;align-items:center;justify-content:center;
+  }
+  .facade-card{
+    position:relative;width:100%;aspect-ratio:4/5;border-radius:2px;
+    background:linear-gradient(160deg,#2a2619,#181510);
+    border:1px solid var(--line);padding:34px;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:26px;
+  }
+  .facade-ring{width:150px;height:150px;}
+  .facade-title{text-align:center;}
+  .facade-title .name{font-family:'Cormorant Garamond',serif;font-size:26px;letter-spacing:.03em;color:var(--ivory);}
+  .facade-title .type{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-light);margin-top:8px;}
+  .facade-corner{position:absolute;width:34px;height:34px;border:1px solid var(--gold);opacity:.6;}
+  .facade-corner.tl{top:14px;left:14px;border-right:none;border-bottom:none;}
+  .facade-corner.br{bottom:14px;right:14px;border-left:none;border-top:none;}
+
+  /* SECTION generic */
+  section{padding:100px 0;}
+  .section-head{max-width:640px;margin-bottom:56px;}
+  .section-head h2{font-size:clamp(30px,4vw,44px);font-weight:500;margin-top:18px;line-height:1.15;}
+  .section-head p{margin-top:16px;color:#5b544a;font-size:15.5px;max-width:520px;}
+  .light-on-dark .section-head p{color:rgba(246,243,236,.65);}
+
+  /* SOBRE */
+  .about{display:grid;grid-template-columns:.85fr 1.15fr;gap:70px;align-items:start;}
+  .about-visual{position:relative;aspect-ratio:3/4;background:var(--ink);border-radius:2px;overflow:hidden;}
+  .about-visual svg{width:100%;height:100%;}
+  .about-list{display:flex;flex-direction:column;gap:26px;margin-top:34px;}
+  .about-item{display:flex;gap:18px;align-items:flex-start;padding-top:22px;border-top:1px solid rgba(184,145,47,.2);}
+  .about-item .idx{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--gold-deep);font-size:22px;}
+  .about-item h4{font-family:'Jost';font-weight:500;font-size:15px;letter-spacing:.02em;margin-bottom:6px;}
+  .about-item p{font-size:14px;color:#6b6255;}
+
+  /* DIFERENCIAIS - dark */
+  .diff-section{background:var(--charcoal-soft);color:var(--ivory);}
+  .diff-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);}
+  .diff-card{background:var(--charcoal-soft);padding:38px 30px;transition:background .35s ease;}
+  .diff-card:hover{background:#2a2619;}
+  .diff-card .num{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--gold-light);font-size:26px;margin-bottom:20px;display:block;}
+  .diff-card h4{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:19px;margin-bottom:10px;}
+  .diff-card p{font-size:13.5px;color:rgba(246,243,236,.6);}
+
+  /* EQUIPE */
+  .team-grid{display:grid;grid-template-columns:1fr 1fr;gap:36px;}
+  .team-card{border:1px solid var(--line);padding:40px 34px;position:relative;background:#fbf9f5;}
+  .team-card .initials{
+    width:64px;height:64px;border-radius:50%;border:1px solid var(--gold);
+    display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;
+    font-size:22px;color:var(--gold-deep);margin-bottom:24px;
+  }
+  .team-card h3{font-size:24px;font-weight:600;margin-bottom:6px;}
+  .team-card .role{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-deep);margin-bottom:16px;}
+  .team-card p{font-size:14px;color:#6b6255;}
+
+  /* AVALIACOES - dark */
+  .reviews-section{background:var(--charcoal);color:var(--ivory);}
+  .reviews-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:24px;margin-bottom:56px;}
+  .score-block{display:flex;align-items:center;gap:20px;}
+  .score-num{font-family:'Cormorant Garamond',serif;font-size:64px;color:var(--gold-light);line-height:1;}
+  .score-meta .stars{margin-bottom:6px;}
+  .score-meta .sub{font-size:12.5px;color:rgba(246,243,236,.55);}
+  .reviews-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;}
+  .review-card{border:1px solid var(--line);padding:32px;background:rgba(255,255,255,.02);}
+  .review-head{display:flex;align-items:center;gap:14px;margin-bottom:16px;}
+  .review-avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--gold-light),var(--gold-deep));display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;color:#1a1610;font-weight:600;}
+  .review-name{font-size:14.5px;font-weight:500;}
+  .review-time{font-size:11.5px;color:rgba(246,243,236,.45);}
+  .review-card .stars{font-size:13px;margin-bottom:12px;}
+  .review-card p{font-size:14px;color:rgba(246,243,236,.75);}
+
+  /* LOCALIZACAO */
+  .loc-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:stretch;}
+  .loc-info{display:flex;flex-direction:column;gap:24px;justify-content:center;}
+  .loc-row{display:flex;gap:16px;align-items:flex-start;padding-bottom:20px;border-bottom:1px solid rgba(184,145,47,.2);}
+  .loc-row .ic{width:36px;height:36px;border:1px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--gold-deep);}
+  .loc-row h4{font-size:14px;font-weight:500;margin-bottom:4px;}
+  .loc-row p{font-size:14px;color:#6b6255;}
+  .map-frame{border:1px solid var(--line);min-height:340px;overflow:hidden;}
+  .map-frame iframe{width:100%;height:100%;min-height:340px;border:0;filter:grayscale(.15) contrast(1.05);}
+
+  /* CTA STRIP */
+  .cta-strip{background:linear-gradient(120deg,var(--gold-deep),var(--gold) 60%,var(--gold-light));padding:70px 0;}
+  .cta-strip .container{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:24px;}
+  .cta-strip h3{font-family:'Cormorant Garamond',serif;color:#1a1610;font-size:30px;font-weight:600;max-width:480px;}
+  .cta-strip .btn{background:#1a1610;color:var(--ivory);border-color:#1a1610;}
+  .cta-strip .btn:hover{background:#000;}
+
+  /* FOOTER */
+  footer{background:var(--charcoal);color:rgba(246,243,236,.65);padding:70px 0 30px;}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:50px;padding-bottom:50px;border-bottom:1px solid var(--line);}
+  .foot-brand{display:flex;align-items:center;gap:12px;margin-bottom:18px;}
+  .foot-brand .brand-name{color:var(--ivory);}
+  .foot-col h5{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-light);margin-bottom:18px;}
+  .foot-col a{display:block;font-size:14px;margin-bottom:10px;color:rgba(246,243,236,.65);}
+  .foot-col a:hover{color:var(--gold-light);}
+  .foot-bottom{padding-top:24px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:12.5px;}
+
+  .whatsapp-float{
+    position:fixed;bottom:22px;right:22px;z-index:90;width:56px;height:56px;border-radius:50%;
+    background:linear-gradient(135deg,var(--gold-light),var(--gold-deep));display:flex;align-items:center;justify-content:center;
+    box-shadow:0 10px 30px rgba(0,0,0,.35);
+  }
+
+  [data-reveal]{opacity:0;transform:translateY(24px);transition:opacity .8s ease, transform .8s ease;}
+  [data-reveal].in{opacity:1;transform:translateY(0);}
+
+  @media(max-width:980px){
+    nav.links, .nav-cta .btn-line{display:none;}
+    .burger{display:flex;}
+    .hero-grid{grid-template-columns:1fr;}
+    .hero-mark{max-width:380px;margin:0 auto;}
+    .about{grid-template-columns:1fr;}
+    .about-visual{max-width:340px;margin:0 auto;aspect-ratio:4/3;}
+    .diff-grid{grid-template-columns:1fr 1fr;}
+    .team-grid,.reviews-grid,.loc-grid{grid-template-columns:1fr;}
+    .foot-grid{grid-template-columns:1fr;gap:34px;}
+  }
+  @media(max-width:560px){
+    .container{padding:0 20px;}
+    section{padding:72px 0;}
+    .hero{padding:130px 0 80px;}
+    .diff-grid{grid-template-columns:1fr;}
+    .cta-strip .container{flex-direction:column;text-align:center;}
+    .score-block{flex-direction:column;align-items:flex-start;gap:8px;}
+    .reviews-top{flex-direction:column;align-items:flex-start;}
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header id="header">
+  <div class="container nav-wrap">
+    <div class="brand">
+      <span class="mono">
+        <svg width="42" height="42" viewBox="0 0 100 100">
+          <circle cx="50" cy="50" r="46" fill="none" stroke="#B8912F" stroke-width="1.5"/>
+          <path d="M28 68 L28 32 L42 58 L58 32 L58 68" fill="none" stroke="#F6F3EC" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M68 32 L68 68 L82 68" fill="none" stroke="#E4C879" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+      <div class="brand-name"><b>Martinez Leão</b><span>Odontologia Integrada</span></div>
+    </div>
+    <nav class="links">
+      <a href="#sobre">Sobre</a>
+      <a href="#diferenciais">Diferenciais</a>
+      <a href="#equipe">Equipe</a>
+      <a href="#avaliacoes">Avaliações</a>
+      <a href="#localizacao">Localização</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="https://wa.me/5592995322554" target="_blank" class="btn btn-line">Agendar consulta</a>
+      <button class="burger" id="burger" aria-label="Abrir menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#sobre">Sobre</a>
+  <a href="#diferenciais">Diferenciais</a>
+  <a href="#equipe">Equipe</a>
+  <a href="#avaliacoes">Avaliações</a>
+  <a href="#localizacao">Localização</a>
+  <a href="https://wa.me/5592995322554" target="_blank" class="btn btn-gold">Agendar no WhatsApp</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <svg class="hero-veins" width="100%" height="100%" viewBox="0 0 1200 800" preserveAspectRatio="none">
+    <path d="M-20 620 C 220 560, 340 700, 560 610 S 900 520, 1220 640" stroke="#B8912F" stroke-width="1" fill="none" opacity="0.35"/>
+    <path d="M-20 180 C 260 260, 420 90, 680 190 S 1000 300, 1220 160" stroke="#E4C879" stroke-width="1" fill="none" opacity="0.25"/>
+    <path d="M100 -20 C 180 200, 40 380, 220 620 S 120 900, 260 1000" stroke="#B8912F" stroke-width="0.7" fill="none" opacity="0.2"/>
+  </svg>
+  <div class="container hero-grid">
+    <div>
+      <p class="eyebrow">Cidade Nova · Manaus, AM</p>
+      <h1>Um sorriso cuidado com <em>precisão</em>, técnica e acolhimento</h1>
+      <p class="lead">Clínica odontológica integrada em Manaus, com atendimento humanizado e planejamento completo do sorriso — do preventivo à estética.</p>
+      <div class="hero-cta">
+        <a href="https://wa.me/5592995322554" target="_blank" class="btn btn-gold">Agendar pelo WhatsApp</a>
+        <a href="#localizacao" class="btn btn-line">Ver localização</a>
+      </div>
+      <div class="rating-row">
+        <span class="stars">★★★★☆</span>
+        <span class="num">3,9</span>
+        <span class="sub">Avaliação Google · 7 avaliações</span>
+      </div>
+    </div>
+    <div class="hero-mark" data-reveal>
+      <div class="facade-card">
+        <div class="facade-corner tl"></div>
+        <div class="facade-corner br"></div>
+        <svg class="facade-ring" viewBox="0 0 100 100">
+          <circle cx="50" cy="50" r="46" fill="none" stroke="#B8912F" stroke-width="1.2"/>
+          <path d="M28 68 L28 32 L42 58 L58 32 L58 68" fill="none" stroke="#F6F3EC" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M68 32 L68 68 L82 68" fill="none" stroke="#E4C879" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div class="facade-title">
+          <div class="name">Martinez Leão</div>
+          <div class="type">Odontologia Integrada</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section id="sobre">
+  <div class="container about">
+    <div class="about-visual" data-reveal>
+      <svg viewBox="0 0 400 500" width="100%" height="100%">
+        <rect width="400" height="500" fill="#211d15"/>
+        <path d="M-10 120 C 90 90, 150 200, 260 150 S 420 60, 460 130" stroke="#B8912F" stroke-width="1" fill="none" opacity=".3"/>
+        <path d="M-10 320 C 110 280, 180 400, 300 340 S 430 260, 470 330" stroke="#E4C879" stroke-width="1" fill="none" opacity=".25"/>
+        <path d="M-10 420 C 130 470, 260 380, 400 440" stroke="#B8912F" stroke-width=".7" fill="none" opacity=".2"/>
+        <circle cx="200" cy="230" r="70" fill="none" stroke="#B8912F" stroke-width="1"/>
+        <path d="M172 250 L172 210 L200 244 L228 210 L228 250" fill="none" stroke="#F6F3EC" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <div>
+      <p class="eyebrow">Sobre a clínica</p>
+      <div class="section-head" style="margin-bottom:0;">
+        <h2>Tratamento integrado, do diagnóstico ao sorriso final</h2>
+        <p>A Martinez Leão reúne especialidades odontológicas em um único endereço na Cidade Nova, com foco em diagnóstico preciso, conforto durante o atendimento e planejamento estético e funcional do sorriso.</p>
+      </div>
+      <div class="about-list">
+        <div class="about-item">
+          <span class="idx"><em>i.</em></span>
+          <div><h4>Diagnóstico completo</h4><p>Avaliação detalhada antes de qualquer procedimento, com plano de tratamento explicado passo a passo.</p></div>
+        </div>
+        <div class="about-item">
+          <span class="idx"><em>ii.</em></span>
+          <div><h4>Acolhimento no atendimento</h4><p>Ambiente pensado para reduzir a ansiedade, especialmente para quem chega com receio do tratamento.</p></div>
+        </div>
+        <div class="about-item">
+          <span class="idx"><em>iii.</em></span>
+          <div><h4>Especialidades integradas</h4><p>Da odontologia preventiva à estética, conduzidas pela mesma equipe clínica.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIFERENCIAIS -->
+<section id="diferenciais" class="diff-section light-on-dark">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Diferenciais</p>
+      <h2>Por que pacientes escolhem a Martinez Leão</h2>
+    </div>
+  </div>
+  <div class="container">
+    <div class="diff-grid" data-reveal>
+      <div class="diff-card">
+        <span class="num"><em>01</em></span>
+        <h4>Atendimento de urgência</h4>
+        <p>Linha direta para agendamento em casos de dor e urgência odontológica.</p>
+      </div>
+      <div class="diff-card">
+        <span class="num"><em>02</em></span>
+        <h4>Equipe especializada</h4>
+        <p>Cirurgiões-dentistas dedicados a cada etapa do tratamento, com acompanhamento próximo.</p>
+      </div>
+      <div class="diff-card">
+        <span class="num"><em>03</em></span>
+        <h4>Ambiente acolhedor</h4>
+        <p>Recepção pensada para o conforto do paciente do início ao fim da consulta.</p>
+      </div>
+      <div class="diff-card">
+        <span class="num"><em>04</em></span>
+        <h4>Localização central</h4>
+        <p>Fácil acesso na Cidade Nova, com estrutura acessível para todos os pacientes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EQUIPE -->
+<section id="equipe">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Equipe clínica</p>
+      <h2>Profissionais à frente do seu tratamento</h2>
+    </div>
+    <div class="team-grid" data-reveal>
+      <div class="team-card">
+        <div class="initials">FL</div>
+        <h3>Dr. Flávio Leão</h3>
+        <div class="role">Cirurgião-Dentista</div>
+        <p>Conduz o atendimento clínico com foco em diagnóstico cuidadoso e explicação clara de cada procedimento ao paciente.</p>
+      </div>
+      <div class="team-card">
+        <div class="initials">IM</div>
+        <h3>Dra. Isabella Martinez</h3>
+        <div class="role">Cirurgiã-Dentista</div>
+        <p>Atua no planejamento integrado do sorriso, unindo saúde bucal e resultado estético de forma personalizada.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AVALIACOES -->
+<section id="avaliacoes" class="reviews-section light-on-dark">
+  <div class="container">
+    <div class="reviews-top" data-reveal>
+      <div>
+        <p class="eyebrow">Avaliações</p>
+        <h2 style="font-size:clamp(28px,3.6vw,38px);font-weight:500;margin-top:18px;">O que dizem os pacientes</h2>
+      </div>
+      <div class="score-block">
+        <span class="score-num">3,9</span>
+        <div class="score-meta">
+          <div class="stars">★★★★☆</div>
+          <div class="sub">Google · 7 avaliações</div>
+        </div>
+      </div>
+    </div>
+    <div class="reviews-grid" data-reveal>
+      <div class="review-card">
+        <div class="review-head">
+          <div class="review-avatar">A</div>
+          <div>
+            <div class="review-name">Antonio Tiago</div>
+            <div class="review-time">5 anos atrás</div>
+          </div>
+        </div>
+        <div class="stars">★★★★★</div>
+        <p>Destaca o atendimento cuidadoso do Dr. Flávio Leão, que explicou com clareza cada etapa do tratamento durante a consulta.</p>
+      </div>
+      <div class="review-card">
+        <div class="review-head">
+          <div class="review-avatar">M</div>
+          <div>
+            <div class="review-name">Maria José Leão</div>
+            <div class="review-time">3 meses atrás</div>
+          </div>
+        </div>
+        <div class="stars">★★★★★</div>
+        <p>Relata ter chegado ansiosa e com dor, e ter se sentido segura e tranquila durante o atendimento — recomenda a clínica a outros pacientes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCALIZACAO -->
+<section id="localizacao">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Localização & contato</p>
+      <h2>Venha nos visitar na Cidade Nova</h2>
+    </div>
+    <div class="loc-grid" data-reveal>
+      <div class="loc-info">
+        <div class="loc-row">
+          <span class="ic">📍</span>
+          <div><h4>Endereço</h4><p>R. Itaetê, 98 — Cidade Nova, Manaus - AM, 69099-750</p></div>
+        </div>
+        <div class="loc-row">
+          <span class="ic">🕗</span>
+          <div><h4>Horário</h4><p>Abre às 08:00 · consulte disponibilidade para o dia desejado</p></div>
+        </div>
+        <div class="loc-row">
+          <span class="ic">☎</span>
+          <div><h4>Telefones</h4><p>(92) 99532-2554</p></div>
+        </div>
+        <a href="https://wa.me/5592995322554" target="_blank" class="btn btn-line-dark" style="align-self:flex-start;">Falar no WhatsApp</a>
+      </div>
+      <div class="map-frame">
+        <iframe src="https://maps.google.com/maps?q=R.+Itaet%C3%AA,+98+-+Cidade+Nova,+Manaus+-+AM,+69099-750&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA STRIP -->
+<div class="cta-strip">
+  <div class="container">
+    <h3>Pronto para cuidar do seu sorriso? Agende sua avaliação.</h3>
+    <a href="https://wa.me/5592995322554" target="_blank" class="btn">Agendar consulta</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">
+          <span class="mono">
+            <svg width="38" height="38" viewBox="0 0 100 100">
+              <circle cx="50" cy="50" r="46" fill="none" stroke="#B8912F" stroke-width="1.5"/>
+              <path d="M28 68 L28 32 L42 58 L58 32 L58 68" fill="none" stroke="#F6F3EC" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M68 32 L68 68 L82 68" fill="none" stroke="#E4C879" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <div class="brand-name"><b>Martinez Leão</b><span>Odontologia Integrada</span></div>
+        </div>
+        <p style="font-size:13.5px;max-width:280px;">Clínica odontológica integrada em Manaus, com atendimento humanizado e foco em resultados duradouros.</p>
+      </div>
+      <div class="foot-col">
+        <h5>Navegação</h5>
+        <a href="#sobre">Sobre</a>
+        <a href="#diferenciais">Diferenciais</a>
+        <a href="#equipe">Equipe</a>
+        <a href="#avaliacoes">Avaliações</a>
+      </div>
+      <div class="foot-col">
+        <h5>Contato</h5>
+        <a href="tel:+5592995322554">(92) 99532-2554</a>
+        <a href="#localizacao">Rua Itaetê, 98 — Cidade Nova, Manaus</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Martinez Leão Odontologia Integrada</span>
+      <span>Cidade Nova, Manaus - AM</span>
+    </div>
+  </div>
+</footer>
+
+<a class="whatsapp-float" href="https://wa.me/5592995322554" target="_blank" aria-label="WhatsApp">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="#1a1610"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.36 5.07L2 22l5.1-1.33A9.94 9.94 0 0 0 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm0 18a8 8 0 0 1-4.08-1.12l-.29-.17-3.03.79.81-2.95-.19-.3A7.96 7.96 0 1 1 20 12a8 8 0 0 1-8 8zm4.4-5.6c-.24-.12-1.43-.7-1.65-.78-.22-.08-.38-.12-.54.12-.16.24-.62.78-.76.94-.14.16-.28.18-.52.06-.24-.12-1.01-.37-1.92-1.19-.71-.63-1.19-1.41-1.33-1.65-.14-.24-.01-.37.11-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.19-.46-.39-.4-.54-.41h-.46c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.7 2.6 4.12 3.64.58.25 1.03.4 1.38.51.58.18 1.11.16 1.53.1.47-.07 1.43-.58 1.63-1.14.2-.56.2-1.04.14-1.14-.06-.1-.22-.16-.46-.28z"/></svg>
+</a>
+
+<script>
+  const header = document.getElementById('header');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 40);
+  });
+  const burger = document.getElementById('burger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  burger.addEventListener('click', () => mobileMenu.classList.toggle('open'));
+  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.remove('open')));
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); } });
+  }, {threshold:.15});
+  document.querySelectorAll('[data-reveal]').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
